@@ -1,4 +1,4 @@
-"""Figures for the 18-page version. Output: ./latex/figures/*.pdf (+ .png previews in /tmp/figprev)."""
+"""Figures for the 18-page version. Output: latex/figures/*.pdf (+ .png previews in /tmp/figprev)."""
 import os, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -21,7 +21,7 @@ def box(x, y, w, h, t, fc="#eef3fb", ec=BLUE, fs=6.8):
 def arr(x1, y1, x2, y2): ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="->", color="#444", lw=0.9))
 box(0.5, 18, 15, 10, "Training set\n(all classes)")
 box(20, 31, 19, 11, "Draw minority\nclasses ($\\lfloor C/3 \\rfloor$)")
-box(20, 3, 19, 11, "Majority classes\nkeep all\ntheir data", fc="#f2f2f2", ec=GREY)
+box(20, 3, 19, 11, "Majority\nclasses keep\nall data", fc="#f2f2f2", ec=GREY)
 box(44, 31, 21, 11, "Cluster each\nminority class\n($k$-means, $K$ = 8)")
 box(70, 36, 16, 7, "$k$ = 1"); box(70, 27, 16, 7, "$k$ = 2, 4, 8"); box(70, 18, 16, 7, "random")
 box(92, 18, 27, 25, "keep $n$ = 8 or 16\nexamples per\nminority class", fc="#fff4ec", ec=ORANGE)
@@ -59,13 +59,13 @@ for _, r in cc.iterrows():
     grp = (r.dataset, r.basis)
     if prev is not None and grp != prev: y += 0.8
     if grp != prev:
-        ax.text(-0.075, y - 0.05, f"{DSN[r.dataset]}, {'TF-IDF' if r.basis == 'tfidf' else 'mE5'} clusters", fontsize=8.5, fontweight="bold", va="center")
+        ax.text(-0.075, y - 0.05, f"{DSN[r.dataset]}, {'TF-IDF' if r.basis == 'tfidf' else 'mE5'} clusters", fontsize=8.5, fontweight="bold", va="center", zorder=5, bbox=dict(fc="white", ec="none", pad=1.2))
         y += 1
     col = REPC[r.rep]
     ax.plot([r.ci_lo, r.ci_hi], [y, y], color=col, lw=2); ax.plot(r["mean"], y, "o", color=col, ms=4)
     ax.text(0.205, y, f"{r['mean']:+.3f}", va="center", fontsize=8)
     yt.append(y); yl.append(REPN[r.rep]); y += 1; prev = grp
-ax.axvline(0, color="#444", lw=0.8); ax.set_yticks(yt); ax.set_yticklabels(yl, fontsize=8); ax.invert_yaxis()
+ax.axvline(0, color="#444", lw=0.8, zorder=1); ax.set_yticks(yt); ax.set_yticklabels(yl, fontsize=8); ax.invert_yaxis()
 ax.set_xlim(-0.08, 0.23); ax.set_xlabel("F1(n = 8, k = 8) $-$ F1(n = 16, k = 1)\nmean and 95% bootstrap CI over 10 draws")
 ax.tick_params(axis="y", length=0); ax.spines["left"].set_visible(False)
 save(fig, "coverage_vs_count_ci")
@@ -88,7 +88,7 @@ save(fig, "gap_by_basis")
 
 # ---- Figure: dispersion vs gap across evidence sources
 tok = pd.read_csv(R + "synthetic_grid_all.csv"); ph = pd.read_csv(R + "phrase_grid_both.csv"); se = pd.read_csv(R + "semi_all.csv")
-real = pd.DataFrame([("CLINC150", 0.131, 0.191), ("Banking77", 0.102, 0.259), ("MASSIVE Thai", 0.088, 0.179), ("Wisesight", 0.013, -0.002)],
+real = pd.DataFrame([("CLINC150", 0.131, 0.209), ("Banking77", 0.102, 0.188), ("MASSIVE Thai", 0.088, 0.141), ("Wisesight", 0.013, -0.002)],
                     columns=["name", "ev", "gap"])
 fig, ax = plt.subplots(figsize=(5.4, 3.9))
 ax.scatter(tok.ev8_excess, tok.gap_k8_k1, s=10, color="#bdbdbd", label="token-level synthetic (120)")
