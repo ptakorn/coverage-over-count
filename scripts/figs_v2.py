@@ -88,7 +88,7 @@ save(fig, "gap_by_basis")
 
 # ---- Figure: dispersion vs gap across evidence sources
 tok = pd.read_csv(R + "synthetic_grid_all.csv"); ph = pd.read_csv(R + "phrase_grid_both.csv"); se = pd.read_csv(R + "semi_all.csv")
-real = pd.DataFrame([("CLINC150", 0.131, 0.209), ("Banking77", 0.102, 0.188), ("MASSIVE Thai", 0.088, 0.141), ("Wisesight", 0.013, -0.002)],
+real = pd.DataFrame([("CLINC150", 0.132, 0.209), ("Banking77", 0.105, 0.188), ("MASSIVE Thai", 0.074, 0.141), ("Wisesight", 0.013, -0.002)],
                     columns=["name", "ev", "gap"])
 fig, ax = plt.subplots(figsize=(5.4, 3.9))
 ax.scatter(tok.ev8_excess, tok.gap_k8_k1, s=10, color="#bdbdbd", label="token-level synthetic (120)")
